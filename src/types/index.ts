@@ -14,7 +14,7 @@ export interface Task {
 
     prio: Priority;
 }
-export interface TaskTemplate {
+export interface RoutineTemplate {
     id: string;
 
     label: string;
@@ -58,8 +58,8 @@ export interface AppSettings {
   collegeStart: string;
   collegeEnd: string;
 
-  weekdayRoutine: TaskTemplate[];
-  weekendRoutine: TaskTemplate[];
+  weekdayRoutine: RoutineTemplate[];
+  weekendRoutine: RoutineTemplate[];
 }
 
 export interface DailyLog {

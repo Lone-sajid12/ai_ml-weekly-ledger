@@ -9,7 +9,7 @@ interface TaskProtocolProps {
   activeTasks: Task[];
   toggleTask: (id: string) => void;
 
-  addTask: () => void;
+  addTask: (newTask: Task) => void;
   deleteTask: (id: string) => void;
   updateTask: (
     id: string,
@@ -21,7 +21,7 @@ interface TaskProtocolProps {
     reminders: string[];
   };
 }
-const EMPTY_TASK = {
+const EMPTY_TASK: Task = {
   id: "",
   label: "",
   time: "",
@@ -40,7 +40,7 @@ export function TaskProtocol({
   intelligence,
 }: TaskProtocolProps) {
   const [editingTask, setEditingTask] = useState<Task | null>(null);
-  const [editData, setEditData] = useState(EMPTY_TASK);
+  const [editData, setEditData] = useState<Task>(EMPTY_TASK);
   const [isAdding, setIsAdding] = useState(false);
   const completedTasks = activeTasks.filter(t => t.done).length;
   const progressPct = activeTasks.length ? Math.round((completedTasks / activeTasks.length) * 100) : 0;
