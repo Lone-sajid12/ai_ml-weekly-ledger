@@ -1,16 +1,29 @@
 export type Category = "prayer" | "college" | "campusx" | "coding" | "notes" | "revision" | "github" | "project" | "exercise" | "family" | "sleep";
 export type Priority = "red" | "yellow" | "green";
 
-export interface RoutineTemplate {
-  id: string;
-  label: string;
-  cat: Category;
-  prio: Priority;
-  time?: string;
-}
+export interface Task {
+    id: string;
 
-export interface Task extends RoutineTemplate {
-  done: boolean;
+    label: string;
+
+    time?: string;
+
+    done: boolean;
+
+    cat: Category;
+
+    prio: Priority;
+}
+export interface TaskTemplate {
+    id: string;
+
+    label: string;
+
+    time?: string;
+
+    cat: Category;
+
+    prio: Priority;
 }
 
 export interface Project {
@@ -44,8 +57,9 @@ export interface AppSettings {
   zuhrTime: string;
   collegeStart: string;
   collegeEnd: string;
-  weekdayRoutine: RoutineTemplate[];
-  weekendRoutine: RoutineTemplate[];
+
+  weekdayRoutine: TaskTemplate[];
+  weekendRoutine: TaskTemplate[];
 }
 
 export interface DailyLog {

@@ -1,7 +1,14 @@
 import { useState, useEffect, useMemo } from "react";
 import { format, subDays } from "date-fns";
-import type{ DailyLog, Project, CampusXState, AppSettings, WeeklyReviewData } from "../types";
-import { WEEKDAY_ROUTINE, WEEKEND_ROUTINE, XP_REWARDS } from "../utils/routines";
+import type {
+  DailyLog,
+  Task,
+  Project,
+  CampusXState,
+  AppSettings,
+  WeeklyReviewData
+} from "../types";
+import {XP_REWARDS } from "../utils/routines";
 
 export function useLedger() {
   const [mounted, setMounted] = useState(false);
@@ -54,21 +61,9 @@ export function useLedger() {
     if (mounted) localStorage.setItem("ai-ledger-v6", JSON.stringify({ globalXp, projects, campusX, settings, logs, reviews }));
   }, [globalXp, projects, campusX, settings, logs, reviews, mounted]);
 
-  const routine =
-  activeDate.getDay() === 0 || activeDate.getDay() === 6
-    ? (settings.weekendRoutine?.length
-        ? settings.weekendRoutine
-        : WEEKEND_ROUTINE)
-    : (settings.weekdayRoutine?.length
-        ? settings.weekdayRoutine
-        : WEEKDAY_ROUTINE);
-
-const activeLog: DailyLog = logs[activeDateKey] || {
+  const activeLog: DailyLog = logs[activeDateKey] || {
   dateKey: activeDateKey,
-  tasks: routine.map(task => ({
-    ...task,
-    done: false,
-  })),
+  tasks: [],
   notes: {
     learning: "",
     mistakes: "",
@@ -79,22 +74,83 @@ const activeLog: DailyLog = logs[activeDateKey] || {
 };
 
   const toggleTask = (taskId: string) => {
-    const updatedTasks = activeLog.tasks.map(t => {
-      if (t.id === taskId) {
-        const reward = XP_REWARDS[t.cat as keyof typeof XP_REWARDS] || 5;
-        if (!t.done) setGlobalXp(prev => prev + reward);
-        if (t.done) setGlobalXp(prev => Math.max(0, prev - reward));
-        return { ...t, done: !t.done };
+  const updatedTasks = activeLog.tasks.map(task => {
+    if (task.id === taskId) {
+      const reward = XP_REWARDS[task.cat] || 5;
+
+      if (!task.done) {
+        setGlobalXp(prev => prev + reward);
+      } else {
+        setGlobalXp(prev => Math.max(0, prev - reward));
       }
-      return t;
-    });
-    setLogs(prev => ({ ...prev, [activeDateKey]: { ...activeLog, tasks: updatedTasks } }));
-  };
 
-  const updateNotes = (newNotes: Partial<DailyLog["notes"]>) => {
-    setLogs(prev => ({ ...prev, [activeDateKey]: { ...activeLog, notes: { ...activeLog.notes, ...newNotes } } }));
-  };
+      return {
+        ...task,
+        done: !task.done,
+      };
+    }
 
+    return task;
+  });
+
+  setLogs(prev => ({
+    ...prev,
+    [activeDateKey]: {
+      ...activeLog,
+      tasks: updatedTasks,
+    },
+  }));
+};
+
+const updateNotes = (newNotes: Partial<DailyLog["notes"]>) => {
+  setLogs(prev => ({
+    ...prev,
+    [activeDateKey]: {
+      ...activeLog,
+      notes: {
+        ...activeLog.notes,
+        ...newNotes,
+      },
+    },
+  }));
+};
+
+const addTask = (newTask: Task) => {
+  setLogs(prev => ({
+    ...prev,
+    [activeDateKey]: {
+      ...activeLog,
+      tasks: [...activeLog.tasks, newTask],
+    },
+  }));
+};
+
+const deleteTask = (taskId: string) => {
+  setLogs(prev => ({
+    ...prev,
+    [activeDateKey]: {
+      ...activeLog,
+      tasks: activeLog.tasks.filter(task => task.id !== taskId),
+    },
+  }));
+};
+
+const updateTask = (
+  taskId: string,
+  updates: Partial<Task>
+) => {
+  setLogs(prev => ({
+    ...prev,
+    [activeDateKey]: {
+      ...activeLog,
+      tasks: activeLog.tasks.map(task =>
+        task.id === taskId
+          ? { ...task, ...updates }
+          : task
+      ),
+    },
+  }));
+};
   // --- CRUD Operations ---
   const addProject = (name: string) => setProjects(prev => [...prev, { id: Math.random().toString(36).substring(2, 9), name, progress: 0, status: "Planning" }]);
   const updateProject = (id: string, updates: Partial<Project>) => setProjects(prev => prev.map(p => p.id === id ? { ...p, ...updates } : p));
@@ -140,6 +196,6 @@ const activeLog: DailyLog = logs[activeDateKey] || {
     activeTasks: activeLog.tasks, notes: activeLog.notes, toggleTask, updateNotes,
     projects, addProject, updateProject, deleteProject,
     completeLecture, undoLecture,
-    logs, reviews, saveReview, intelligence
+    logs, reviews, saveReview, intelligence,addTask,deleteTask,updateTask
   };
 }

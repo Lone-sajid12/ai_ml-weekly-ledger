@@ -17,8 +17,7 @@ export default function App() {
   const {
     mounted, activeDate, setActiveDate, activeDateKey, 
     globalXp, campusX, setCampusX,
-    settings, setSettings, notes, updateNotes, toggleTask, completeLecture, undoLecture,
-    projects, addProject, updateProject, deleteProject, activeTasks, logs,
+    settings, setSettings, notes, updateNotes, toggleTask, addTask, deleteTask, updateTask, completeLecture, undoLecture, projects, addProject, updateProject, deleteProject, activeTasks, logs,
     reviews, saveReview, intelligence
   } = useLedger();
 
@@ -134,7 +133,15 @@ const xpProgress = globalXp % 100;
             <>
               <DateStrip weekDays={weekDays} activeDateKey={activeDateKey} setActiveDate={setActiveDate} />
               <div className="grid lg:grid-cols-3 gap-6">
-                <TaskProtocol activeDate={activeDate} activeTasks={activeTasks} toggleTask={toggleTask} intelligence={intelligence} />
+                <TaskProtocol
+    activeDate={activeDate}
+    activeTasks={activeTasks}
+    toggleTask={toggleTask}
+    intelligence={intelligence}
+    addTask={addTask}
+    deleteTask={deleteTask}
+    updateTask={updateTask}
+/>
                 <DashboardSidebar campusX={campusX} setCampusX={setCampusX} completeLecture={completeLecture} undoLecture={undoLecture} />
               </div>
               <NotesAndProjects projects={projects} addProject={addProject} updateProject={updateProject} deleteProject={deleteProject} notes={notes} setNotes={updateNotes} />
