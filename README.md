@@ -33,13 +33,6 @@ A modern productivity dashboard designed for AI/ML students to stay consistent, 
 - Framer Motion
 - date-fns
 - LocalStorage
-
----
-
-## 📸 Screenshots
-
-(Add screenshots here)
-
 ---
 
 ## 🚀 Installation
@@ -47,7 +40,7 @@ A modern productivity dashboard designed for AI/ML students to stay consistent, 
 Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-ml-weekly-ledger.git
+git clone https://github.com/Lone-sajid12/ai-ml-weekly-ledger.git
 ```
 
 Install dependencies
@@ -86,7 +79,7 @@ npm run build
 **Sajid Jamal**
 
 GitHub:
-https://github.com/YOUR_USERNAME
+https://github.com/Lone-sajid12
 
 ---
 
